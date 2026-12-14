@@ -66,7 +66,7 @@ nav .scroll a:hover,nav .scroll a:focus-visible{color:#fff;background:var(--card
 .g b{display:block;font-size:17px;margin-top:2px}
 .g span{font-size:14px;color:var(--mute)}
 .cfg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .st small{color:var(--mute);font-size:13px}
 .st b{display:block;font-family:var(--fd);font-size:clamp(22px,2.4vw,28px);margin-top:2px}
@@ -180,7 +180,7 @@ const gear=[
  ['Entreno de puntería','KovaaK\'s Aim Trainer','','https://store.steampowered.com/app/824270/KovaaKs/','https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/824270/header.jpg']];
 document.getElementById('gear').innerHTML=gear.map(([c,m,x,u,i])=>`<a class="g" href="${u}" target="_blank" rel="noopener"><span class="gi"><img src="${i}" alt="${m}" loading="lazy" referrerpolicy="no-referrer"></span><small>${c}</small><b>${m}</b><span>${x}</span></a>`).join('');
 
-const stats=[['DPI','1600'],['Sensibilidad','0,125'],['eDPI','200'],['Sens. con mira','1'],['Polling','8000 Hz']];
+const stats=[['DPI','1600'],['Sensibilidad','0,125'],['eDPI','200'],['Sens. con mira','1'],['Polling','8000 Hz'],['Monitor','144 Hz']];
 document.getElementById('stats').innerHTML=stats.map(([a,b])=>`<div class="st"><small>${a}</small><b>${b}</b></div>`).join('');
 
 const AG={Chamber:'22697a3d-45bf-8dd7-4fec-84a9e28c69d7',Cypher:'117ed9e3-49f3-6512-3ccf-0cada7e3823b',Killjoy:'1e58de9c-4950-5125-93e9-a0aee9f98746',Vyse:'efba5359-4016-a1e5-7626-b1ae76895940',Viper:'707eab51-4836-f488-046a-cda6bf494859',Astra:'41fb69c1-4189-7b37-f117-bcaf1e96f1bf',Brimstone:'9f0d8ba9-4140-b941-57d3-a7ad57c6b417',Yoru:'7f94d92c-4234-0a36-9646-3a87eb8b5c89',Waylay:'df1cb487-4902-002e-5c17-d28e83e78588',Omen:'8e253930-4c05-31dd-1b6c-968525494517',Jett:'add6443a-41bd-e414-f6ad-e58d267f4e95'};
