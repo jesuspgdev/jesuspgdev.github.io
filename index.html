@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xocky · Valorant</title>
-<meta name="claude:search" content="Página personal tipo link in bio de un streamer de Valorant. Reúne enlaces a Twitch, TikTok, YouTube e Instagram, periféricos del setup y ajustes del juego con la mira para copiar y lista de agentes favoritos. Estilo negro con rosa neón, avatar y fondo de una chica anime de pelo rosa y un contorno brillante.">
+<meta name="claude:search" content="Página personal tipo link in bio de un streamer de Valorant. Reúne enlaces a Twitch, TikTok, YouTube, Instagram y Discord, periféricos del setup y ajustes del juego con la mira para copiar y lista de agentes favoritos. Estilo negro con rosa neón, avatar y fondo de una chica anime de pelo rosa y un contorno brillante.">
 <link rel="icon" href="img/avatar.jpg">
 <meta property="og:title" content="xocky · Valorant">
-<meta property="og:description" content="Gameplays de Valorant. Twitch, TikTok, YouTube e Instagram.">
+<meta property="og:description" content="Gameplays de Valorant. Twitch, TikTok, YouTube, Instagram y Discord.">
 <meta property="og:image" content="https://jesuspgdev.github.io/img/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
@@ -165,7 +165,8 @@ const links=[
  {k:'twitch',t:'Twitch',s:'xocky_ · directos de Valorant',u:'https://www.twitch.tv/xocky_',main:1},
  {k:'tiktok',t:'TikTok',s:'@_xocky · montajes y clips',u:'https://www.tiktok.com/@_xocky'},
  {k:'youtube',t:'YouTube',s:'@ThePorcoChopp2',u:'https://www.youtube.com/@ThePorcoChopp2'},
- {k:'instagram',t:'Instagram',s:'@jsus.pg',u:'https://instagram.com/jsus.pg'},];
+ {k:'instagram',t:'Instagram',s:'@jsus.pg',u:'https://instagram.com/jsus.pg'},
+ {k:'discord',t:'Discord',s:'Comunidad y avisos de directo',u:'https://discord.gg/wqB34fYytm'}];
 document.getElementById('links').innerHTML=links.map(l=>`<a class="lk${l.main?' main':''}" href="${l.u}" target="_blank" rel="noopener">${I[l.k]}<span><b>${l.t}</b><br><small>${l.s}</small></span></a>`).join('');
 
 const gear=[
