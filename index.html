@@ -12,12 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Egyptian+Hieroglyphs&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0508;--bg2:#12080e;--card:#170b12;--line:#3a1730;--ink:#fbeef5;--mute:#c4a9b8;--pk:#ff4fa3;--pk2:#ff8cc6;--glow:0 0 6px #ff4fa3,0 0 18px #ff4fa388,0 0 42px #ff4fa355}
+:root{color-scheme:dark;--fd:"Chakra Petch",Inter,sans-serif;--bg:#0a0508;--bg2:#12080e;--card:#170b12;--line:#3a1730;--ink:#fbeef5;--mute:#c4a9b8;--pk:#ff4fa3;--pk2:#ff8cc6;--glow:0 0 6px #ff4fa3,0 0 18px #ff4fa388,0 0 42px #ff4fa355}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;line-height:1.05;margin:0}
+h1,h2,h3{font-family:var(--fd);line-height:1.05;margin:0}
 h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px;color:#fff;text-shadow:0 0 14px #ff4fa366}
 h2::after{content:"";display:block;width:64px;height:4px;margin-top:10px;background:var(--pk);transform:skewX(-30deg);box-shadow:0 0 10px var(--pk)}
 .band{padding-block:clamp(40px,5vw,76px);padding-inline:max(5vw,16px)}
@@ -26,7 +26,7 @@ h2::after{content:"";display:block;width:64px;height:4px;margin-top:10px;backgro
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 nav{position:sticky;top:0;z-index:5;background:rgba(10,5,8,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:none}
-nav .me{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;font-family:"Chakra Petch";font-weight:700;font-size:20px;color:var(--pk2)}
+nav .me{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;font-family:var(--fd);font-weight:700;font-size:20px;color:var(--pk2)}
 nav .me img{width:34px;height:34px;border-radius:50%;border:2px solid var(--pk)}
 nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 nav .scroll a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
@@ -52,12 +52,16 @@ nav .scroll a:hover,nav .scroll a:focus-visible{color:#fff;background:var(--card
 .lk.main{border-color:var(--pk);box-shadow:0 0 0 1px var(--pk) inset,0 0 18px #ff4fa344;background:#2a0d1fe6}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
-.day b{display:block;font-family:"Chakra Petch";font-size:18px}
+.day b{display:block;font-family:var(--fd);font-size:18px}
 .day span{font-size:14px;color:var(--mute)}
 .day.on{border-color:var(--pk);box-shadow:0 0 14px #ff4fa344 inset}
 .day.on b{color:var(--pk2)}.day.on span{color:#fff}
 .gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.g{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.g{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 16px;transition:border-color .15s,box-shadow .15s}
+.g:hover,.g:focus-visible{border-color:var(--pk);box-shadow:0 0 16px #ff4fa344;outline:none}
+.gi{display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#fff;margin-bottom:12px}
+.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.g>span:last-child:empty{display:none}
 .g small{color:var(--pk);font-size:13px;font-weight:600}
 .g b{display:block;font-size:17px;margin-top:2px}
 .g span{font-size:14px;color:var(--mute)}
@@ -65,8 +69,11 @@ nav .scroll a:hover,nav .scroll a:focus-visible{color:#fff;background:var(--card
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .st small{color:var(--mute);font-size:13px}
-.st b{display:block;font-family:"Chakra Petch";font-size:clamp(22px,2.4vw,28px);margin-top:2px}
-.st:first-child{border-color:var(--pk)}.st:first-child b{color:var(--pk2);text-shadow:0 0 10px #ff4fa388}
+.st b{display:block;font-family:var(--fd);font-size:clamp(22px,2.4vw,28px);margin-top:2px}
+.rank{display:flex;align-items:center;gap:18px;padding:16px 20px;margin-bottom:12px;border-radius:14px;border:1px solid var(--pk);background:radial-gradient(120% 140% at 0% 50%,#3a1030,var(--card) 60%);box-shadow:0 0 18px #ff4fa333}
+.rank img{width:88px;height:88px;flex:none;filter:drop-shadow(0 0 10px #6ae2af88)}
+.rank small{display:block;color:var(--mute);font-size:14px}
+.rank b{display:block;font-family:var(--fd);font-size:clamp(28px,4vw,36px);color:#fff;line-height:1.1}
 .xh{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .xh .prev{height:150px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(180deg,#6b7a88,#3d464f 60%,#2c2a28);margin-bottom:14px}
 code{display:block;font:14px/1.5 ui-monospace,Consolas,monospace;background:#070305;border:1px solid var(--line);padding:10px 12px;border-radius:8px;overflow-wrap:anywhere}
@@ -74,10 +81,12 @@ button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radi
 button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .tiers{display:grid;gap:10px}
 .tr{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px}
-.tr b{display:grid;place-items:center;font-family:"Chakra Petch";font-size:24px;border-radius:10px;background:var(--pk);color:#1a0010}
+.tr b{display:grid;place-items:center;font-family:var(--fd);font-size:24px;border-radius:10px;background:var(--pk);color:#1a0010}
 .tr:nth-child(2) b{background:#b8337a;color:#fff}.tr:nth-child(3) b{background:#5a1d40;color:#fff}
 .tr div{display:flex;flex-wrap:wrap;gap:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.tr span{padding:6px 12px;border-radius:8px;background:#070305;font-size:15px}
+.tr figure{margin:0;width:84px;text-align:center}
+.tr figure img{width:72px;height:72px;display:block;margin:0 auto 4px;border-radius:12px;background:linear-gradient(160deg,#3a1030,#12080e);border:1px solid var(--line)}
+.tr figcaption{font-size:13px;color:var(--mute)}
 .alt{background:var(--bg2)}
 .contact{position:relative;overflow:hidden;background:#070305;border-top:1px solid var(--line)}
 .contact .wrap{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:20px;justify-content:center;min-height:240px}
@@ -116,7 +125,8 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font:14px/1.5 Inter,"Noto Sa
 <section class="band" id="ajustes"><div class="wrap cfg">
   <div>
     <h2>Ajustes de Valorant</h2>
-    <p class="lead">Sensibilidad, ratón y rango.</p>
+    <p class="lead">Rango, sensibilidad y ratón.</p>
+    <div class="rank"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/largeicon.png" alt="Icono de Ascendente 1" width="96" height="96"><div><small>Rango actual y máximo</small><b>Ascendente 1</b></div></div>
     <div class="stats" id="stats"></div>
   </div>
   <div class="xh">
@@ -158,14 +168,24 @@ const links=[
  {k:'instagram',t:'Instagram',s:'@jsus.pg',u:'https://instagram.com/jsus.pg'},];
 document.getElementById('links').innerHTML=links.map(l=>`<a class="lk${l.main?' main':''}" href="${l.u}" target="_blank" rel="noopener">${I[l.k]}<span><b>${l.t}</b><br><small>${l.s}</small></span></a>`).join('');
 
-const gear=[['Ratón','Razer Viper V3 Pro','1600 DPI · 8000 Hz'],['Teclado','Wooting 80HE+','Hall effect'],['Auriculares','Razer BlackShark V2 Pro','Inalámbricos'],['Monitor','AOC 24G2U','24" · 144 Hz'],['Alfombrilla','Artisan FX Zero Soft XL',''],['Alfombrilla','Razer Gigantus V2',''],['Procesador','AMD Ryzen 5 7600X',''],['Gráfica','Gigabyte RTX 4060 Aero OC',''],['Entreno de puntería','KovaaK\'s Aim Trainer','']];
-document.getElementById('gear').innerHTML=gear.map(([c,m,x])=>`<div class="g"><small>${c}</small><b>${m}</b><span>${x}</span></div>`).join('');
+const gear=[
+ ['Ratón','Razer Viper V3 Pro','1600 DPI · 8000 Hz','https://www.razer.com/es-es/gaming-mice/razer-viper-v3-pro','https://assets2.razerzone.com/images/pnx.assets/24970f67be4ba9644e28720377d91cfb/razer-viper-v3-pro-1200x630.webp'],
+ ['Teclado','Wooting 80HE+','Hall effect','https://wooting.io/wooting-80he','https://wooting-website.ams3.cdn.digitaloceanspaces.com/products/keyboards/80HE/80HE_OG_2.webp'],
+ ['Auriculares','Razer BlackShark V2 Pro','Inalámbricos','https://www.razer.com/es-es/gaming-headsets/razer-blackshark-v2-pro','https://assets2.razerzone.com/images/pnx.assets/0de78efe3441114d8a92590145fff4c8/razer-blackshark-v2-pro-2023_ogimage-1200x630.jpg'],
+ ['Monitor','AOC 24G2U','24" · 144 Hz','https://www.aoc.com/es/gaming/monitors/24g2u_bk','https://cdn.sanity.io/images/hf5b3axp/production/33cec13fde01465b8946cdcbdd50e92cde7ecbba-3840x3840.png?w=600&fit=max&auto=format'],
+ ['Alfombrilla','Artisan FX Zero Soft XL','','https://artisan-jp.com/jp/fx-zero','https://artisan-jp.com/jp/media/catalog/product/cache/5cf0cd67d985c5a2729a2007397294b6/z/r/zr-d-corner.jpg'],
+ ['Alfombrilla','Razer Gigantus V2','','https://www.razer.com/es-es/gaming-mouse-mats/razer-gigantus-v2','https://assets2.razerzone.com/images/razer-gigantus-v2/razer-gigantus-v2-OGimg.png'],
+ ['Procesador','AMD Ryzen 5 7600X','','https://www.amd.com/es/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html','https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/2505503-ryzen-5-7600x-og.jpg'],
+ ['Gráfica','Gigabyte RTX 4060 Aero OC','','https://www.gigabyte.com/es/Graphics-Card/GV-N4060AERO-OC-8GD','https://static.gigabyte.com/StaticFile/Image/Global/dc8aeef6fa8e07dd2202a33fb0c59266/ProductRemoveBg/35407'],
+ ['Entreno de puntería','KovaaK\'s Aim Trainer','','https://store.steampowered.com/app/824270/KovaaKs/','https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/824270/header.jpg']];
+document.getElementById('gear').innerHTML=gear.map(([c,m,x,u,i])=>`<a class="g" href="${u}" target="_blank" rel="noopener"><span class="gi"><img src="${i}" alt="${m}" loading="lazy" referrerpolicy="no-referrer"></span><small>${c}</small><b>${m}</b><span>${x}</span></a>`).join('');
 
-const stats=[['Rango actual y máximo','Ascendente 1'],['DPI','1600'],['Sensibilidad','0,125'],['eDPI','200'],['Sens. con mira','1'],['Polling','8000 Hz']];
+const stats=[['DPI','1600'],['Sensibilidad','0,125'],['eDPI','200'],['Sens. con mira','1'],['Polling','8000 Hz']];
 document.getElementById('stats').innerHTML=stats.map(([a,b])=>`<div class="st"><small>${a}</small><b>${b}</b></div>`).join('');
 
+const AG={Chamber:'22697a3d-45bf-8dd7-4fec-84a9e28c69d7',Cypher:'117ed9e3-49f3-6512-3ccf-0cada7e3823b',Killjoy:'1e58de9c-4950-5125-93e9-a0aee9f98746',Vyse:'efba5359-4016-a1e5-7626-b1ae76895940',Viper:'707eab51-4836-f488-046a-cda6bf494859',Astra:'41fb69c1-4189-7b37-f117-bcaf1e96f1bf',Brimstone:'9f0d8ba9-4140-b941-57d3-a7ad57c6b417',Yoru:'7f94d92c-4234-0a36-9646-3a87eb8b5c89',Waylay:'df1cb487-4902-002e-5c17-d28e83e78588',Omen:'8e253930-4c05-31dd-1b6c-968525494517',Jett:'add6443a-41bd-e414-f6ad-e58d267f4e95'};
 const tiers=[['S',['Cypher','Astra','Vyse']],['A',['Chamber','Viper','Killjoy','Yoru','Jett']],['B',['Omen','Brimstone','Waylay']]];
-document.getElementById('tiers').innerHTML=tiers.map(([t,a])=>`<div class="tr"><b>${t}</b><div>${a.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+document.getElementById('tiers').innerHTML=tiers.map(([t,a])=>`<div class="tr"><b>${t}</b><div>${a.map(x=>`<figure><img src="https://media.valorant-api.com/agents/${AG[x]}/displayicon.png" alt="" loading="lazy"><figcaption>${x}</figcaption></figure>`).join('')}</div></div>`).join('');
 
 
 document.getElementById('copy').addEventListener('click',async()=>{
