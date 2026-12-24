@@ -4,14 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xocky · Valorant</title>
-<meta name="claude:search" content="Página personal tipo link in bio de un streamer de Valorant. Reúne enlaces a Twitch, TikTok, YouTube y Discord, periféricos del setup y ajustes del juego con la mira para copiar y lista de agentes favoritos. Estilo negro con rosa neón, avatar y fondo de una chica anime de pelo rosa y un contorno brillante.">
-<link rel="icon" href="img/avatar.jpg">
+<meta name="description" content="xocky: gameplays de Valorant desde España. Twitch, TikTok, YouTube, Discord, setup, ajustes y mira para copiar.">
+<meta name="theme-color" content="#0a0508">
+<link rel="canonical" href="https://jesuspgdev.github.io/">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="xocky">
+<meta property="og:url" content="https://jesuspgdev.github.io/">
 <meta property="og:title" content="xocky · Valorant">
 <meta property="og:description" content="Gameplays de Valorant. Twitch, TikTok, YouTube y Discord.">
-<meta property="og:image" content="https://jesuspgdev.github.io/img/avatar.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://jesuspgdev.github.io/img/compartir.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="xocky, gameplays de Valorant">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/major-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/fondo.webp" as="image" type="image/webp">
 <style>
+@font-face{font-family:"Exo 2";font-weight:400 800;font-display:swap;src:url(fonts/exo2-latin.woff2) format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:400 800;font-display:swap;src:url(fonts/exo2-firma.woff2) format("woff2");unicode-range:U+0400-045F}
+@font-face{font-family:"Major Mono Display";font-display:swap;src:url(fonts/major-mono.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Egyptian Hieroglyphs";font-display:swap;src:url(fonts/firma-alas.woff2) format("woff2");unicode-range:U+131AA,U+131B0}
 :root{color-scheme:dark;--fd:"Exo 2",system-ui,sans-serif;--fx:"Major Mono Display",monospace;--bg:#0a0508;--bg2:#12080e;--card:#170b12;--line:#3a1730;--ink:#fbeef5;--mute:#c4a9b8;--pk:#ff4fa3;--pk2:#ff8cc6;--glow:0 0 6px #ff4fa3,0 0 18px #ff4fa388,0 0 42px #ff4fa355}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -26,12 +43,12 @@ h2::after{content:"";display:block;width:64px;height:4px;margin-top:10px;backgro
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 nav{position:sticky;top:0;z-index:5;background:rgba(10,5,8,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:none}
-nav .me{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;font-family:var(--fx);font-weight:400;font-size:20px;color:var(--pk2)}
+nav .me{display:flex;align-items:center;gap:10px;flex:none;min-height:44px;text-decoration:none;font-family:var(--fx);font-weight:400;font-size:20px;color:var(--pk2)}
 nav .me img{width:34px;height:34px;border-radius:50%;border:2px solid var(--pk)}
 nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 nav .scroll a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px}
 nav .scroll a:hover,nav .scroll a:focus-visible{color:#fff;background:var(--card)}
-.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:center;background:#050204 url(img/fondo.jpg) right center/cover no-repeat}
+.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:center;background:#050204 url(img/fondo.webp) right center/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050204 0%,#050204e6 38%,#05020400 70%)}
 .hero .wrap{position:relative;width:100%}
 .hc{max-width:460px}
@@ -95,18 +112,21 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .contact a.btn{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--pk);color:#1a0010;font-weight:600;text-decoration:none;box-shadow:0 0 18px #ff4fa377}
 footer{padding:22px max(5vw,16px);color:var(--mute);font:14px/1.5 "Exo 2","Noto Sans Egyptian Hieroglyphs","Segoe UI Historic",sans-serif;text-align:center;background:#070305}
 @media(max-width:820px){.cfg{grid-template-columns:minmax(0,1fr)}.hero{background-position:70% center;align-items:flex-end}.hero::before{background:linear-gradient(0deg,#050204 0%,#050204ee 55%,#05020466 100%)}.hc{max-width:none}.contact .ol{opacity:.35}}
-@media(max-width:560px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}nav .me span{display:none}}
+@media(max-width:560px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}nav .me span{display:none}
+.gear{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g{padding:8px 8px 14px}.g b{font-size:15px}
+.stats{gap:8px}.st{padding:12px}.st b{font-size:19px;white-space:nowrap}}
+@media(max-width:410px){nav .wrap{gap:6px;padding-inline:10px}nav .scroll{gap:0}nav .scroll a{padding-inline:7px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="me" href="#top"><img src="img/avatar.jpg" alt=""><span>xocky</span></a><div class="scroll">
+<nav><div class="wrap"><a class="me" href="#top"><img src="img/avatar.webp" alt=""><span>xocky</span></a><div class="scroll">
 <a href="#setup">Setup</a><a href="#ajustes">Ajustes</a><a href="#jugador">Agentes</a><a href="#contacto">Contacto</a>
 </div></div></nav>
 
 <header class="band hero" id="top"><div class="wrap"><div class="hc">
-  <img class="av" src="img/avatar.jpg" alt="Avatar de xocky">
-  <div class="name"><img src="img/ala_i.png" alt=""><h1>xocky</h1><img src="img/ala_d.png" alt=""></div>
+  <img class="av" src="img/avatar.webp" alt="Avatar de xocky">
+  <div class="name"><img src="img/ala_i.webp" alt=""><h1>xocky</h1><img src="img/ala_d.webp" alt=""></div>
   <div class="bar"></div>
   <p class="sig">𓆰хоску𓆪</p>
   <p class="who">Gameplays de Valorant. Desde España, en directo en Twitch.</p>
@@ -126,7 +146,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font:14px/1.5 "Exo 2","Noto 
   <div>
     <h2>Ajustes de Valorant</h2>
     <p class="lead">Rango, sensibilidad y ratón.</p>
-    <div class="rank"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/largeicon.png" alt="Icono de Ascendente 1" width="96" height="96"><div><small>Rango actual y máximo</small><b>Ascendente 1</b></div></div>
+    <div class="rank"><img src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/22/largeicon.png" alt="Icono de Ascendente 2" width="96" height="96"><div><small>Rango actual y máximo</small><b>Ascendente 2</b></div></div>
     <div class="stats" id="stats"></div>
   </div>
   <div class="xh">
@@ -134,7 +154,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font:14px/1.5 "Exo 2","Noto 
     <h3 style="font-size:20px;margin-bottom:8px">Mira</h3>
     <code id="xcode">0;p;0;s;1;P;o;1;0t;1;0l;2;0v;2;0o;2;0a;1;0f;0;1b;0;A;d;1;0b;0;1b;0;S;c;0;s;0.5;o;1</code>
     <button id="copy" type="button">Copiar código</button>
-    <p class="note" id="copyMsg">En el juego: Ajustes, Mira, Importar.</p>
+    <p class="note" id="copyMsg" role="status">En el juego: Ajustes, Mira, Importar.</p>
   </div>
 </div></section>
 
@@ -144,7 +164,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font:14px/1.5 "Exo 2","Noto 
   <div class="tiers" id="tiers"></div>
 </div></section>
 
-<section class="band contact" id="contacto"><img class="ol" src="img/contorno.png" alt=""><div class="wrap">
+<section class="band contact" id="contacto"><img class="ol" src="img/contorno.webp" alt="" width="900" height="960" loading="lazy"><div class="wrap">
   <div><h2>Colaboraciones y contacto</h2><p>Marcas, torneos o edición de clips: escríbeme.</p></div>
   <a class="btn" href="mailto:xockyyy@gmail.com">xockyyy@gmail.com</a>
 </div></section>
@@ -169,7 +189,7 @@ document.getElementById('links').innerHTML=links.map(l=>`<a class="lk${l.main?' 
 
 const gear=[
  ['Ratón','Razer Viper V3 Pro','1600 DPI · 8000 Hz','https://www.razer.com/es-es/gaming-mice/razer-viper-v3-pro','https://assets2.razerzone.com/images/pnx.assets/24970f67be4ba9644e28720377d91cfb/razer-viper-v3-pro-1200x630.webp'],
- ['Teclado','Wooting 80HE+','Hall effect','https://wooting.io/wooting-80he','https://wooting-website.ams3.cdn.digitaloceanspaces.com/products/keyboards/80HE/80HE_OG_2.webp'],
+ ['Teclado','Wooting 80HE+','Hall effect','https://wooting.io/wooting-80he-plus','https://wooting-website.ams3.cdn.digitaloceanspaces.com/products/keyboards/80HE/80HE_OG_2.webp'],
  ['Auriculares','Razer BlackShark V2 Pro','Inalámbricos','https://www.razer.com/es-es/gaming-headsets/razer-blackshark-v2-pro','https://assets2.razerzone.com/images/pnx.assets/0de78efe3441114d8a92590145fff4c8/razer-blackshark-v2-pro-2023_ogimage-1200x630.jpg'],
  ['Monitor','AOC 24G2U','24" · 144 Hz','https://www.aoc.com/es/gaming/monitors/24g2u_bk','https://cdn.sanity.io/images/hf5b3axp/production/33cec13fde01465b8946cdcbdd50e92cde7ecbba-3840x3840.png?w=600&fit=max&auto=format'],
  ['Alfombrilla','Artisan FX Zero Soft XL','','https://artisan-jp.com/jp/fx-zero','https://artisan-jp.com/jp/media/catalog/product/cache/5cf0cd67d985c5a2729a2007397294b6/z/r/zr-d-corner.jpg'],
